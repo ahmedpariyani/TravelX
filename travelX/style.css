@@ -1,0 +1,54 @@
+/* ===== GLASS NAVBAR ===== */
+
+nav{
+  backdrop-filter: blur(15px);
+  background: rgba(0,137,123,0.75);
+}
+
+/* ===== CURSOR GLOW ===== */
+
+.cursor-glow{
+  position: fixed;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+  rgba(255,213,79,0.35),
+  transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%,-50%);
+  z-index: 9999;
+  mix-blend-mode: screen;
+}
+
+/* ===== HERO ANIMATION ===== */
+
+.hero-content h2{
+  animation: fadeDown 1.2s ease;
+}
+
+.hero-content p{
+  animation: fadeUp 1.4s ease;
+}
+
+@keyframes fadeDown{
+  from{
+    opacity:0;
+    transform: translateY(-40px);
+  }
+  to{
+    opacity:1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform: translateY(40px);
+  }
+  to{
+    opacity:1;
+    transform: translateY(0);
+  }
+}

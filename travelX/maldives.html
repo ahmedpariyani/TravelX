@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Maldives Flights</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Poppins, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 55px;
+            color: #00897b;
+        }
+
+        .header p {
+            margin-top: 15px;
+            color: #555;
+            font-size: 20px;
+        }
+
+        .flight-container {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .flight-card {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: 0.4s;
+        }
+
+        .flight-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .flight-card h2 {
+            color: #00897b;
+            margin-bottom: 20px;
+        }
+
+        .flight-info {
+            margin: 12px 0;
+            font-size: 18px;
+        }
+
+        .book-btn {
+            margin-top: 25px;
+            width: 100%;
+            background: #00897b;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .book-btn:hover {
+            background: #00695c;
+        }
+
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .popup-box {
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 35px;
+            border-radius: 25px;
+            position: relative;
+            animation: popupAnim 0.4s ease;
+        }
+
+        @keyframes popupAnim {
+
+            from {
+                transform: scale(0.7);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+        }
+
+        .popup-box h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #00897b;
+        }
+
+        .popup-box input {
+            width: 100%;
+            padding: 15px;
+            margin-top: 15px;
+            border: 1px solid #ccc;
+            border-radius: 12px;
+            outline: none;
+        }
+
+        .confirm-btn {
+            width: 100%;
+            margin-top: 20px;
+            background: #00897b;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .confirm-btn:hover {
+            background: #00695c;
+        }
+
+        .close-popup {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 30px;
+            background: #00897b;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <a href="file:///C:/Users/Dell/Desktop/Ahmed/index.html" class="back-btn">
+        ← Back To Home
+    </a>
+
+    <div class="header">
+
+        <h1>✈ Maldives Flights</h1>
+
+        <p>
+            Choose your best flight package
+        </p>
+
+    </div>
+
+    <div class="flight-container">
+
+        <!-- FLIGHT 1 -->
+
+        <div class="flight-card">
+
+            <h2>Emirates Airlines</h2>
+
+            <div class="flight-info">
+                📅 Date: 20 May 2026
+            </div>
+
+            <div class="flight-info">
+                🕒 Time: 10:30 AM
+            </div>
+
+            <div class="flight-info">
+                💺 Class: Business
+            </div>
+
+            <div class="flight-info">
+                💰 Price: ₹45,000
+            </div>
+
+            <button class="book-btn" onclick="openPopup()">
+
+                Book Now
+
+            </button>
+
+        </div>
+
+        <!-- FLIGHT 2 -->
+
+        <div class="flight-card">
+
+            <h2>Qatar Airways</h2>
+
+            <div class="flight-info">
+                📅 Date: 22 May 2026
+            </div>
+
+            <div class="flight-info">
+                🕒 Time: 4:00 PM
+            </div>
+
+            <div class="flight-info">
+                💺 Class: Economy
+            </div>
+
+            <div class="flight-info">
+                💰 Price: ₹38,000
+            </div>
+
+            <button class="book-btn" onclick="openPopup()">
+
+                Book Now
+
+            </button>
+
+        </div>
+
+        <!-- FLIGHT 3 -->
+
+        <div class="flight-card">
+
+            <h2>Air India</h2>
+
+            <div class="flight-info">
+                📅 Date: 24 May 2026
+            </div>
+
+            <div class="flight-info">
+                🕒 Time: 7:30 PM
+            </div>
+
+            <div class="flight-info">
+                💺 Class: Premium
+            </div>
+
+            <div class="flight-info">
+                💰 Price: ₹52,000
+            </div>
+
+            <button class="book-btn" onclick="openPopup()">
+
+                Book Now
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- BOOKING POPUP -->
+
+    <div class="popup" id="popup">
+
+        <div class="popup-box">
+
+            <span class="close-popup" onclick="closePopup()">
+
+                ×
+
+            </span>
+
+            <h2>Flight Booking</h2>
+
+            <input type="text" placeholder="Your Name">
+
+            <input type="email" placeholder="Your Email">
+
+            <input type="tel" placeholder="Phone Number">
+
+            <button class="confirm-btn" onclick="confirmBooking()">
+
+                Confirm Booking
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function openPopup() {
+
+            document.getElementById("popup")
+                .style.display = "flex";
+
+        }
+
+        function closePopup() {
+
+            document.getElementById("popup")
+                .style.display = "none";
+
+        }
+
+        function confirmBooking() {
+
+            alert(
+                "✅ Flight Booked Successfully"
+            );
+
+        }
+
+    </script>
+
+</body>
+
+</html>

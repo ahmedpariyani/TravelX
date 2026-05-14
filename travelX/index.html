@@ -1,0 +1,2816 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>TravelX - Explore The World</title>
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #222;
+            overflow-x: hidden;
+        }
+
+        /* ================= CUSTOM SCROLLBAR ================= */
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #e0f2f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #00897b;
+            border-radius: 20px;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            width: 100%;
+            background: rgba(0, 137, 123, 0.95);
+            backdrop-filter: blur(12px);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            font-size: 34px;
+            font-weight: 700;
+        }
+
+        .logo i {
+            font-size: 30px;
+            color: #ffd54f;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 12px 45px 12px 18px;
+            border: none;
+            border-radius: 30px;
+            outline: none;
+            width: 230px;
+            font-size: 15px;
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 15px;
+            top: 13px;
+            color: #00897b;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 17px;
+            transition: 0.3s;
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: "";
+            position: absolute;
+            width: 0%;
+            height: 2px;
+            background: #ffd54f;
+            left: 0;
+            bottom: -5px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        nav ul li a:hover {
+            color: #ffd54f;
+        }
+
+        /* ================= HERO SECTION ================= */
+
+        .hero {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: 1.2s ease-in-out;
+            transform: scale(1.08);
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .slide:nth-child(1) {
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+                url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1600&auto=format&fit=crop');
+        }
+
+        .slide:nth-child(2) {
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+                url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1600&auto=format&fit=crop');
+        }
+
+        .slide:nth-child(3) {
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+                url('https://images.unsplash.com/photo-1499856871958-5b9627545d1a?q=80&w=1600&auto=format&fit=crop');
+        }
+
+        .slide:nth-child(4) {
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+                url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop');
+        }
+
+        .slide:nth-child(5) {
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+                url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=1600&auto=format&fit=crop');
+        }
+
+        .slide:nth-child(6) {
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+                url('https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1600&auto=format&fit=crop');
+        }
+
+        .slide:nth-child(7) {
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+                url('https://images.unsplash.com/photo-1488085061387-422e29b40080?q=80&w=1600&auto=format&fit=crop');
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 950px;
+            padding: 20px;
+            animation: fadeUp 1.2s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                transform: translateY(60px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .hero-content h2 {
+            font-size: 85px;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            font-weight: 800;
+            text-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-content p {
+            font-size: 24px;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: #ffd54f;
+            color: black;
+            padding: 16px 38px;
+            border: none;
+            border-radius: 40px;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.4s;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: #ffca28;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #00897b;
+        }
+
+        /* ================= STATS ================= */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            padding: 70px 8%;
+            background: white;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #00897b, #00695c);
+            color: white;
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            transition: 0.4s;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-box:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-box h2 {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        .stat-box p {
+            font-size: 18px;
+        }
+
+        /* ================= POPUPS ================= */
+
+        .booking-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .booking-box {
+            background: white;
+            width: 100%;
+            max-width: 550px;
+            padding: 40px;
+            border-radius: 25px;
+            position: relative;
+            animation: popup 0.4s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes popup {
+            from {
+                transform: scale(0.7);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .booking-box h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #00897b;
+        }
+
+        .booking-box form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .booking-box input {
+            padding: 16px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .booking-box input:focus {
+            border-color: #00897b;
+            box-shadow: 0 0 10px rgba(0, 137, 123, 0.2);
+        }
+
+        .submit-btn {
+            background: #00897b;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+        .submit-btn:hover {
+            background: #00695c;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #555;
+        }
+
+        /* ================= DESTINATIONS ================= */
+
+        .destinations {
+            padding: 90px 8%;
+            text-align: center;
+            background: #f4f7fb;
+        }
+
+        .section-title {
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: #00897b;
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            margin-bottom: 60px;
+            color: #666;
+        }
+
+        .destination-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+        }
+
+        .destination-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            transition: 0.4s;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .destination-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .destination-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .content {
+            padding: 25px;
+        }
+
+        .content h3 {
+            margin-bottom: 12px;
+            color: #00897b;
+            font-size: 25px;
+        }
+
+        .price-tag {
+            margin-top: 15px;
+            display: inline-block;
+            background: #00897b;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+        }
+
+        /* ================= SERVICES ================= */
+
+        .services {
+            padding: 90px 8%;
+            background: linear-gradient(to right, #e0f2f1, #f4f7fb);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 45px 35px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: 0.4s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            width: 90px;
+            height: 90px;
+            background: #00897b;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: auto;
+            border-radius: 50%;
+            font-size: 35px;
+            margin-bottom: 25px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: #00897b;
+            font-size: 25px;
+        }
+
+        /* ================= TESTIMONIALS ================= */
+
+        .testimonials {
+            padding: 90px 8%;
+            background: white;
+            text-align: center;
+        }
+
+        .testimonial-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .testimonial-card {
+            background: #f4f7fb;
+            padding: 35px;
+            border-radius: 25px;
+            transition: 0.4s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .testimonial-card img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        .stars {
+            color: gold;
+            margin: 15px 0;
+        }
+
+        /* ================= CONTACT ================= */
+
+        .contact {
+            padding: 90px 8%;
+            background: linear-gradient(135deg, #00897b, #004d40);
+            color: white;
+            text-align: center;
+        }
+
+        .contact-text {
+            margin-bottom: 35px;
+            font-size: 20px;
+        }
+
+        .contact-box {
+            max-width: 1100px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 35px;
+            border-radius: 20px;
+            font-size: 19px;
+            line-height: 2;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-icons {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .contact-icons i {
+            width: 55px;
+            height: 55px;
+            background: white;
+            color: #00897b;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .contact-icons i:hover {
+            transform: translateY(-5px);
+            background: #ffd54f;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: black;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 16px;
+        }
+
+        /* ================= BACK TO TOP ================= */
+
+        .top-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 55px;
+            height: 55px;
+            background: #00897b;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: 0.3s;
+        }
+
+        .top-btn:hover {
+            transform: scale(1.1);
+            background: #00695c;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 900px) {
+
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-content h2 {
+                font-size: 55px;
+            }
+
+            .hero-content p {
+                font-size: 18px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            .hero-content h2 {
+                font-size: 42px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+        }
+
+        /* ===== CHATBOT BUTTON ===== */
+
+        .chatbot-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: #00897b;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===== CHATBOX ===== */
+
+        .chatbox {
+            position: fixed;
+            right: 30px;
+            bottom: 110px;
+            width: 320px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .chat-header {
+            background: #00897b;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+        }
+
+        .chat-body {
+            height: 250px;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f5f5f5;
+            color: #121212;
+        }
+
+        .chat-input-box {
+            display: flex;
+        }
+
+        .chat-input-box input {
+            flex: 1;
+            border: none;
+            padding: 12px;
+            outline: none;
+        }
+
+        .chat-input-box button {
+            border: none;
+            background: #ffd54f;
+            padding: 12px 18px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* ===== LOGIN BUTTON ===== */
+
+        .login-btn {
+            position: fixed;
+            top: 20px;
+            right: 10px;
+            background: #ffd54f;
+            color: black;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            z-index: 1001;
+        }
+
+        .login-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* ===== LOGIN POPUP ===== */
+
+        .login-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .login-box {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            padding: 35px;
+            border-radius: 20px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            animation: popup 0.4s ease;
+        }
+
+        .login-box h2 {
+            text-align: center;
+            color: #00897b;
+        }
+
+        .login-box input {
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        .login-box button {
+            background: #00897b;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .close-login {
+            position: absolute;
+            top: 15px;
+            right: 18px;
+            cursor: pointer;
+            font-size: 22px;
+        }
+
+        /* ===== AUTH BUTTONS ===== */
+
+        .auth-btn {
+            width: 100%;
+            background: #00897b;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .auth-btn:hover {
+            background: #00695c;
+        }
+
+        .switch-btn {
+            width: 100%;
+            background: transparent;
+            border: 2px solid #00897b;
+            color: #00897b;
+            padding: 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .switch-btn:hover {
+            background: #00897b;
+            color: white;
+        }
+
+        /* ===== USER PROFILE ===== */
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 14px;
+            border-radius: 40px;
+        }
+
+        .user-profile img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+        }
+
+        .user-profile span {
+            color: white;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            background: #ff5252;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .logout-btn:hover {
+            background: #e53935;
+        }
+
+        /* ===== DASHBOARD ===== */
+
+        .dashboard {
+            padding: 90px 8%;
+            background: white;
+            text-align: center;
+        }
+
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .dashboard-card {
+            background: #f4f7fb;
+            padding: 40px;
+            border-radius: 25px;
+            transition: 0.3s;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .dashboard-card i {
+            font-size: 45px;
+            color: #00897b;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-card h3 {
+            margin-bottom: 10px;
+            color: #00897b;
+        }
+
+        /* ===== GOOGLE BUTTON ===== */
+
+        .google-btn {
+            width: 100%;
+            background: white;
+            color: #222;
+            border: 1px solid #ddd;
+            padding: 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .google-btn:hover {
+            background: #f5f5f5;
+        }
+
+        /* ===== SAVE BUTTON ===== */
+
+        .save-btn {
+            margin-top: 15px;
+            border: none;
+            background: #ff4081;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .save-btn:hover {
+            transform: scale(1.05);
+            background: #e91e63;
+        }
+
+        /* ===== OFFER POPUP ===== */
+
+        .offer-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 5000;
+            padding: 20px;
+        }
+
+        .offer-box {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            position: relative;
+            animation: popupAnim 0.5s ease;
+        }
+
+        .offer-box h2 {
+            color: #00897b;
+            margin-bottom: 15px;
+        }
+
+        .offer-box p {
+            font-size: 20px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .offer-box button {
+            background: #00897b;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .offer-box button:hover {
+            background: #00695c;
+        }
+
+        .offer-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        @keyframes popupAnim {
+
+            from {
+                transform: scale(0.7);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+        }
+
+        /* ===== LOADER ===== */
+
+        .loader {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #00897b, #004d40);
+            top: 0;
+            left: 0;
+            z-index: 99999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+            color: white;
+        }
+
+        .loader-content h2 {
+            margin-top: 20px;
+            font-size: 32px;
+            letter-spacing: 2px;
+        }
+
+        /* AIRPLANE */
+
+        .plane {
+            font-size: 80px;
+            animation: fly 2s infinite ease-in-out;
+        }
+
+        /* FLY ANIMATION */
+
+        @keyframes fly {
+
+            0% {
+                transform: translateX(-40px) rotate(-10deg);
+            }
+
+            50% {
+                transform: translateX(40px) rotate(10deg);
+            }
+
+            100% {
+                transform: translateX(-40px) rotate(-10deg);
+            }
+
+        }
+
+        /* PROGRESS BAR */
+
+        .progress-bar {
+            width: 320px;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            overflow: hidden;
+            margin-top: 30px;
+        }
+
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: #ffd54f;
+            animation: loading 3s linear forwards;
+        }
+
+        /* LOADING */
+
+        @keyframes loading {
+
+            from {
+                width: 0%;
+            }
+
+            to {
+                width: 100%;
+            }
+
+        }
+
+        /* ===== SCROLL REVEAL ===== */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(80px);
+            transition: 1s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== DARK MODE ===== */
+
+        .dark-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 9999;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #222;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .dark-mode {
+            background: #121212;
+            color: white;
+        }
+
+        .dark-mode section,
+        .dark-mode .destination-card,
+        .dark-mode .service-card,
+        .dark-mode .testimonial-card,
+        .dark-mode .dashboard-card {
+            background: #1e1e1e;
+            color: white;
+        }
+
+        /* ===== 3D CARDS ===== */
+
+        .destination-card {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .destination-card:hover {
+            transform: rotateY(8deg) rotateX(8deg) scale(1.03);
+        }
+
+        /* ===== WHATSAPP BUTTON ===== */
+
+        .whatsapp-btn {
+            position: fixed;
+            left: 25px;
+            bottom: 25px;
+            width: 65px;
+            height: 65px;
+            background: #25d366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 35px;
+            z-index: 9999;
+            text-decoration: none;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .weather-box {
+            width: 90%;
+            max-width: 500px;
+            margin: 40px auto;
+            background: #222;
+            color: wheat;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .weather-box input {
+            width: 70%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        .weather-box button {
+            padding: 14px 20px;
+            border: none;
+            background: #00897b;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #weatherResult {
+            margin-top: 20px;
+            font-size: 20px;
+            line-height: 1.8;
+        }
+
+        .destination-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        /* ================= MOBILE RESPONSIVE ================= */
+
+        @media(max-width:768px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+
+            nav h1 {
+                font-size: 28px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            #searchInput {
+                width: 100% !important;
+                max-width: 300px;
+            }
+
+            .hero-content h2 {
+                font-size: 38px;
+                line-height: 1.2;
+            }
+
+            .hero-content p {
+                font-size: 17px;
+                padding: 0 10px;
+            }
+
+            .btn {
+                padding: 12px 25px;
+                font-size: 16px;
+            }
+
+            .destination-container {
+                grid-template-columns: 1fr;
+            }
+
+            .services {
+                grid-template-columns: 1fr;
+            }
+
+            .destination-card img {
+                height: 240px;
+            }
+
+            .booking-box,
+            .login-box {
+                width: 95%;
+                padding: 25px;
+            }
+
+            .chatbox {
+                width: 90%;
+                right: 5%;
+                bottom: 120px;
+            }
+
+            .chatbot-btn {
+                width: 58px;
+                height: 58px;
+                font-size: 26px;
+            }
+
+            #topBtn {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+
+            .contact-box {
+                font-size: 16px;
+                padding: 20px;
+            }
+
+            footer {
+                font-size: 14px;
+            }
+
+        }
+
+        /* ===== EXTRA SMALL DEVICES ===== */
+
+        @media(max-width:480px) {
+
+            .hero-content h2 {
+                font-size: 30px;
+            }
+
+            .hero-content p {
+                font-size: 15px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .login-btn {
+                padding: 10px 18px;
+                font-size: 14px;
+            }
+
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+</head>
+
+<body>
+
+    <!-- ===== LOADER ===== -->
+
+    <div class="loader" id="loader">
+
+        <div class="loader-content">
+
+            <div class="plane">
+                ✈
+            </div>
+
+            <h2>TravelX Loading...</h2>
+
+            <div class="progress-bar">
+
+                <div class="progress"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav>
+
+        <div class="logo">
+            <i class="fa-solid fa-earth-americas"></i>
+            <h1>TravelX</h1>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search destination..." onkeyup="searchDestinations()">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="user-profile" id="userProfile" style="display:none;">
+
+            <img id="profilePic" src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+
+            <span id="profileName">Traveler</span>
+
+            <button onclick="logoutUser()" class="logout-btn">
+                Logout
+            </button>
+
+        </div>
+
+        <button class="dark-btn" onclick="toggleDarkMode()">
+            🌙
+        </button>
+
+    </nav>
+
+    <!-- ===== LOGIN BUTTON ===== -->
+
+    <button class="login-btn" onclick="openLogin()">
+        Login
+    </button>
+
+    <!-- ===== AUTH POPUP ===== -->
+
+    <div class="login-popup" id="loginPopup">
+
+        <div class="login-box">
+
+            <span class="close-login" onclick="closeLogin()">✖</span>
+
+            <h2 id="authTitle">TravelX Login</h2>
+
+            <input type="email" id="authEmail" placeholder="Enter Email">
+
+            <input type="password" id="authPassword" placeholder="Enter Password">
+
+            <button class="auth-btn" id="authMainBtn" onclick="loginUser()">
+                Login
+            </button>
+
+            <button class="google-btn" onclick="googleLogin()">
+                Continue With Google
+            </button>
+
+            <button class="switch-btn" id="switchBtn" onclick="switchToSignup()">
+                Create New Account
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero" id="home">
+
+        <div class="slide active"></div>
+        <div class="slide"></div>
+        <div class="slide"></div>
+        <div class="slide"></div>
+        <div class="slide"></div>
+        <div class="slide"></div>
+        <div class="slide"></div>
+
+        <div class="hero-content">
+
+            <h2>Explore The World 🌍</h2>
+
+            <p>
+                Discover beautiful destinations, luxury hotels,
+                adventure tours and unforgettable memories with TravelX.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="btn" onclick="openForm()">
+                    Book Now
+                </button>
+
+                <button class="btn btn-outline"
+                    onclick="document.getElementById('destinations').scrollIntoView({behavior:'smooth'})">
+                    Explore Places
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- WEATHER BOX -->
+
+    <div class="weather-box">
+
+        <input type="text" id="weatherInput" placeholder="Enter city name">
+
+        <button onclick="getWeather()">
+            Check Weather
+        </button>
+
+        <div id="weatherResult"></div>
+
+    </div>
+
+    <!-- ================= STATS ================= -->
+
+    <section class="stats reveal">
+
+        <div class="stat-box">
+            <h2>10K+</h2>
+            <p>Happy Travelers</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>150+</h2>
+            <p>Destinations</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>500+</h2>
+            <p>Luxury Hotels</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>24/7</h2>
+            <p>Customer Support</p>
+        </div>
+
+    </section>
+
+    <!-- ================= BOOKING FORM ================= -->
+
+    <div class="booking-popup" id="bookingPopup">
+
+        <div class="booking-box">
+
+            <span class="close-btn" onclick="closeForm()">✖</span>
+
+            <h2>Travel Booking Form ✈</h2>
+
+            <form onsubmit="submitBooking(event)">
+
+                <input type="text" placeholder="Full Name" required>
+
+                <input type="email" placeholder="Email Address" required>
+
+                <input type="tel" placeholder="Phone Number" required>
+
+                <input type="text" placeholder="Destination" required>
+
+                <input type="date" required>
+
+                <input type="number" placeholder="Number of Travelers" required>
+
+                <button type="submit" class="submit-btn">
+                    Confirm Booking
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- ================= DESTINATIONS ================= -->
+
+    <section class="destinations reveal" id="destinations">
+
+        <h2 class="section-title">Popular Destinations</h2>
+
+        <p class="section-subtitle">
+            Discover the world's most beautiful travel destinations
+        </p>
+
+        <div class="destination-container" id="destinationContainer">
+
+            <!-- Maldives -->
+
+            <a href="file:///C:/Users/Dell/Desktop/Ahmed/travelX/maldives.html" class="destination-link">
+
+                <div class="destination-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop">
+
+                    <div class="content">
+
+                        <h3>Maldives</h3>
+
+                        <p>Crystal clear beaches and luxury resorts.</p>
+
+                        <span class="price-tag">
+                            Starting ₹85,000
+                        </span>
+
+                        <button class="save-btn" onclick="saveDestination('Maldives')">
+
+                            ❤️ Save
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+            <!-- Dubai -->
+
+            <a href="file:///C:/Users/Dell/Desktop/Ahmed/travelX/Dubai.html" class="destination-link">
+
+                <div class="destination-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop">
+
+                    <div class="content">
+
+                        <h3>Dubai</h3>
+
+                        <p>Luxury lifestyle and modern architecture.</p>
+
+                        <span class="price-tag">
+                            Starting ₹65,000
+                        </span>
+
+                        <button class="save-btn" onclick="saveDestination('Dubai')">
+
+                            ❤️ Save
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+            <!-- Tokyo -->
+
+            <a href="file:///C:/Users/Dell/Desktop/Ahmed/travelX/tokyo.html" class="destination-link">
+
+                <div class="destination-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1200&auto=format&fit=crop">
+
+                    <div class="content">
+
+                        <h3>Tokyo</h3>
+
+                        <p>Modern technology and vibrant culture.</p>
+
+                        <span class="price-tag">
+                            Starting ₹95,000
+                        </span>
+
+                        <button class="save-btn" onclick="saveDestination('Tokyo')">
+
+                            ❤️ Save
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+            <!-- Paris -->
+
+            <a href="file:///C:/Users/Dell/Desktop/Ahmed/travelX/paris.html" class="destination-link">
+
+                <div class="destination-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?q=80&w=1200&auto=format&fit=crop">
+
+                    <div class="content">
+
+                        <h3>Paris</h3>
+
+                        <p>Romantic city with iconic landmarks.</p>
+
+                        <span class="price-tag">
+                            Starting ₹1,20,000
+                        </span>
+
+                        <button class="save-btn" onclick="saveDestination('Paris')">
+
+                            ❤️ Save
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+            <!-- Switzerland -->
+
+            <a href="file:///C:/Users/Dell/Desktop/Ahmed/travelX/switzerland.html" class="destination-link">
+
+                <div class="destination-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop">
+
+                    <div class="content">
+
+                        <h3>Switzerland</h3>
+
+                        <p>Beautiful mountains and snowy landscapes.</p>
+
+                        <span class="price-tag">
+                            Starting ₹1,40,000
+                        </span>
+
+                        <button class="save-btn" onclick="saveDestination('Switzerland')">
+
+                            ❤️ Save
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+            <!-- London -->
+
+            <a href="file:///C:/Users/Dell/Desktop/Ahmed/travelX/london.html" class="destination-link">
+
+                <div class="destination-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?q=80&w=1200&auto=format&fit=crop">
+
+                    <div class="content">
+
+                        <h3>London</h3>
+
+                        <p>Historic streets and iconic attractions.</p>
+
+                        <span class="price-tag">
+                            Starting ₹1,05,000
+                        </span>
+
+                        <button class="save-btn" onclick="saveDestination('London')">
+
+                            ❤️ Save
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+
+    <section class="services reveal" id="services">
+
+        <div class="service-card">
+
+            <div class="service-icon">
+                <i class="fa-solid fa-plane"></i>
+            </div>
+
+            <h3>Flight Booking</h3>
+
+            <p>
+                Book affordable flights worldwide with best prices.
+            </p>
+
+            <button class="btn" onclick="showDetails('flight')">
+                View Details
+            </button>
+
+        </div>
+
+        <div class="service-card">
+
+            <div class="service-icon">
+                <i class="fa-solid fa-hotel"></i>
+            </div>
+
+            <h3>Hotel Reservation</h3>
+
+            <p>
+                Luxury and budget hotels at amazing prices.
+            </p>
+
+            <button class="btn" onclick="showDetails('hotel')">
+                View Details
+            </button>
+
+        </div>
+
+        <div class="service-card">
+
+            <div class="service-icon">
+                <i class="fa-solid fa-car-side"></i>
+            </div>
+
+            <h3>Tour Packages</h3>
+
+            <p>
+                Complete travel packages with transport and guides.
+            </p>
+
+            <button class="btn" onclick="showDetails('tour')">
+                View Details
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ================= DETAILS POPUP ================= -->
+
+    <div class="booking-popup" id="detailsPopup">
+
+        <div class="booking-box">
+
+            <span class="close-btn" onclick="closeDetails()">✖</span>
+
+            <h2 id="detailsTitle"></h2>
+
+            <p id="detailsText" style="margin-top:20px; line-height:1.8; font-size:18px;">
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- ================= TESTIMONIALS ================= -->
+
+    <section class="testimonials reveal">
+
+        <h2 class="section-title">What Travelers Say</h2>
+
+        <p class="section-subtitle">
+            Trusted by thousands of travelers worldwide
+        </p>
+
+        <div class="testimonial-container">
+
+            <div class="testimonial-card">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg">
+                <h3>Sarah Johnson</h3>
+                <div class="stars">★★★★★</div>
+                <p>
+                    Amazing experience! TravelX made my Dubai trip unforgettable.
+                </p>
+            </div>
+
+            <div class="testimonial-card">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg">
+                <h3>David Miller</h3>
+                <div class="stars">★★★★★</div>
+                <p>
+                    Best travel service with affordable prices and luxury hotels.
+                </p>
+            </div>
+
+            <div class="testimonial-card">
+                <img src="https://randomuser.me/api/portraits/women/65.jpg">
+                <h3>Emily Brown</h3>
+                <div class="stars">★★★★★</div>
+                <p>
+                    Super professional and smooth booking experience.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= USER DASHBOARD ================= -->
+
+    <section class="dashboard" id="dashboard" style="display:none;">
+
+        <h2 class="section-title">
+            My Dashboard
+        </h2>
+
+        <div class="dashboard-container">
+
+            <div class="dashboard-card">
+                <i class="fa-solid fa-ticket"></i>
+                <h3>My Bookings</h3>
+                <p id="bookingCount">0 Active Trips</p>
+            </div>
+
+            <div class="dashboard-card">
+                <i class="fa-solid fa-heart"></i>
+                <h3>Saved Destinations</h3>
+                <p id="savedCount">0 Saved Places</p>
+                <div id="savedList"></div>
+            </div>
+
+            <div class="dashboard-card">
+                <i class="fa-solid fa-user"></i>
+                <h3>Profile</h3>
+                <p id="userEmail">No User</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+
+    <section class="contact reveal" id="contact">
+
+        <h2 class="section-title" style="color:white;">
+            Contact Us
+        </h2>
+
+        <p class="contact-text">
+            Plan your next journey with us 🌍
+        </p>
+
+        <div class="contact-box">
+
+            <p>
+                📞 +91 98765 43210 <br>
+                📧 support@travelxworld.com <br>
+                📍 TravelX Tours & Travels,
+                402 Skyview Business Plaza,
+                SG Highway, Ahmedabad,
+                Gujarat - 380015, India
+            </p>
+
+            <div class="contact-icons">
+
+                <i class="fa-brands fa-instagram"></i>
+
+                <i class="fa-brands fa-facebook-f"></i>
+
+                <i class="fa-brands fa-whatsapp"></i>
+
+                <i class="fa-brands fa-youtube"></i>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===== OFFER POPUP ===== -->
+
+    <div class="offer-popup" id="offerPopup">
+
+        <div class="offer-box">
+
+            <span class="offer-close" onclick="closeOffer()">✖</span>
+
+            <h2>🎁 Special Travel Offer</h2>
+
+            <p>
+                Get <b>30% OFF</b> on Maldives Trip Packages 🌴
+            </p>
+
+            <h3 id="countdown"></h3>
+
+            <button onclick="openForm()">
+                Book Now
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+        <p>© 2026 TravelX | Explore Beyond Limits ✈</p>
+    </footer>
+
+    <!-- ================= BACK TO TOP ================= -->
+
+    <div class="top-btn" onclick="scrollToTop()">
+        <i class="fa-solid fa-arrow-up"></i>
+    </div>
+
+    <!-- ================= SCRIPT ================= -->
+
+    <script>
+
+        /* ================= BOOKING FORM ================= */
+
+        function openForm() {
+            document.getElementById("bookingPopup").style.display = "flex";
+        }
+
+        function closeForm() {
+            document.getElementById("bookingPopup").style.display = "none";
+        }
+
+        function submitBooking(event) {
+
+            event.preventDefault();
+
+            alert("Your Trip Has Been Booked Successfully 🌍✈");
+
+            confetti({
+                particleCount: 200,
+                spread: 100
+            });
+
+            document.getElementById("bookingPopup").style.display = "none";
+        }
+
+        /* ================= SERVICE DETAILS ================= */
+
+        function showDetails(type) {
+
+            let title = "";
+            let text = "";
+
+            if (type === "flight") {
+
+                title = "✈ Available Flights";
+
+                text = `
+        
+        <b>Emirates Airlines</b><br>
+        Price: ₹45,000<br>
+        Take Off: 10:30 AM<br>
+        Destination: Dubai<br><br>
+
+        <b>Qatar Airways</b><br>
+        Price: ₹52,000<br>
+        Take Off: 3:15 PM<br>
+        Destination: London<br><br>
+
+        <b>Air India</b><br>
+        Price: ₹28,000<br>
+        Take Off: 7:00 AM<br>
+        Destination: Singapore<br><br>
+
+        <b>IndiGo</b><br>
+        Price: ₹15,000<br>
+        Take Off: 9:45 PM<br>
+        Destination: Thailand
+
+        `;
+            }
+
+            else if (type === "hotel") {
+
+                title = "🏨 Hotel Reservations";
+
+                text = `
+
+        <b>Burj Al Arab - Dubai</b><br>
+        Price: ₹30,000 / Night<br>
+        ⭐ 5 Star Luxury Hotel<br><br>
+
+        <b>Marina Bay Sands - Singapore</b><br>
+        Price: ₹25,000 / Night<br>
+        Infinity Pool + City View<br><br>
+
+        <b>Hilton Tokyo - Japan</b><br>
+        Price: ₹18,000 / Night<br>
+        Free WiFi + Breakfast<br><br>
+
+        <b>The Ritz Paris - France</b><br>
+        Price: ₹40,000 / Night<br>
+        Premium Luxury Rooms
+
+        `;
+            }
+
+            else if (type === "tour") {
+
+                title = "🚗 Tour Packages";
+
+                text = `
+
+        <b>Dubai Tour Package</b><br>
+        5 Days / 4 Nights<br>
+        Price: ₹75,000<br><br>
+
+        <b>Maldives Honeymoon Package</b><br>
+        6 Days / 5 Nights<br>
+        Price: ₹1,20,000<br><br>
+
+        <b>Thailand Adventure Tour</b><br>
+        4 Days / 3 Nights<br>
+        Price: ₹55,000<br><br>
+
+        <b>Europe Tour Package</b><br>
+        10 Days / 9 Nights<br>
+        Price: ₹2,50,000
+
+        `;
+            }
+
+            document.getElementById("detailsTitle").innerHTML = title;
+
+            document.getElementById("detailsText").innerHTML = text;
+
+            document.getElementById("detailsPopup").style.display = "flex";
+        }
+
+        function closeDetails() {
+
+            document.getElementById("detailsPopup").style.display = "none";
+
+        }
+
+        /* ================= SEARCH DESTINATIONS ================= */
+
+        function searchDestinations() {
+
+            let input = document.getElementById("searchInput").value.toLowerCase();
+
+            let cards = document.querySelectorAll(".destination-card");
+
+            cards.forEach(card => {
+
+                let title = card.querySelector("h3").innerText.toLowerCase();
+
+                if (title.includes(input)) {
+                    card.style.display = "block";
+                }
+
+                else {
+                    card.style.display = "none";
+                }
+
+            });
+
+        }
+
+        /* ================= SLIDESHOW ================= */
+
+        const slides = document.querySelectorAll(".slide");
+
+        let currentSlide = 0;
+
+        function changeSlide() {
+
+            slides[currentSlide].classList.remove("active");
+
+            currentSlide++;
+
+            if (currentSlide >= slides.length) {
+                currentSlide = 0;
+            }
+
+            slides[currentSlide].classList.add("active");
+
+        }
+
+        setInterval(changeSlide, 4000);
+
+        /* ================= BACK TO TOP ================= */
+
+        function scrollToTop() {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+        /* ================= CLOSE POPUP ON OUTSIDE CLICK ================= */
+
+        window.onclick = function (e) {
+
+            const bookingPopup = document.getElementById("bookingPopup");
+            const detailsPopup = document.getElementById("detailsPopup");
+
+            if (e.target === bookingPopup) {
+                bookingPopup.style.display = "none";
+            }
+
+            if (e.target === detailsPopup) {
+                detailsPopup.style.display = "none";
+            }
+
+        }
+
+        /* ===== CURSOR GLOW ===== */
+
+        const glow = document.querySelector(".cursor-glow");
+
+        document.addEventListener("mousemove", (e) => {
+
+            glow.style.left = e.clientX + "px";
+            glow.style.top = e.clientY + "px";
+
+        });
+
+        /* ===== CHATBOT ===== */
+
+        function toggleChat() {
+
+            const box = document.getElementById("chatbox");
+
+            if (box.style.display === "block") {
+
+                box.style.display = "none";
+
+            } else {
+
+                box.style.display = "block";
+
+            }
+
+        }
+
+        function sendMessage() {
+
+            const input = document.getElementById("chatInput");
+
+            const body = document.getElementById("chatBody");
+
+            const msg = input.value.trim();
+
+            if (msg === "") return;
+
+            body.innerHTML += `
+    <p><b>You:</b> ${msg}</p>
+  `;
+
+            let reply = "🌍 Sorry, I don't understand. Please ask about travel, booking, hotels, honeymoon, adventure or destinations.";
+
+            const text = msg.toLowerCase();
+
+            if (text.includes("hello") || text.includes("hi")) {
+                reply = "👋 Hello Traveler! Welcome to TravelX.";
+            }
+
+            else if (text.includes("how are you")) {
+                reply = "😊 I'm great! Ready to help you plan your trip.";
+            }
+
+            else if (text.includes("honeymoon")) {
+                reply = "💖 Maldives & Bali are perfect honeymoon destinations.";
+            }
+
+            else if (text.includes("cheap") || text.includes("budget")) {
+                reply = "💰 Thailand and India are budget-friendly destinations.";
+            }
+
+            else if (text.includes("adventure")) {
+                reply = "🏔 Switzerland & Norway are amazing for adventure lovers.";
+            }
+
+            else if (text.includes("hotel")) {
+                reply = "🏨 We provide luxury and budget hotel reservations worldwide.";
+            }
+
+            else if (text.includes("flight")) {
+                reply = "✈ We offer international and domestic flight booking.";
+            }
+
+            else if (text.includes("dubai")) {
+                reply = "🌆 Dubai is famous for luxury shopping and skyscrapers.";
+            }
+
+            else if (text.includes("maldives")) {
+                reply = "🏝 Maldives is famous for beaches and water villas.";
+            }
+
+            else if (text.includes("thank")) {
+                reply = "❤️ You're welcome traveler!";
+            }
+
+            else if (text.includes("bye")) {
+                reply = "👋 Goodbye! Have a wonderful journey.";
+            }
+
+            setTimeout(() => {
+
+                body.innerHTML += `
+      <p><b>AI:</b> ${reply}</p>
+    `;
+
+                body.scrollTop = body.scrollHeight;
+
+            }, 500);
+
+            input.value = "";
+
+        }
+
+        /* ===== LOGIN SYSTEM ===== */
+
+        function openLogin() {
+
+            document.getElementById("loginPopup").style.display = "flex";
+
+        }
+
+        function closeLogin() {
+
+            document.getElementById("loginPopup").style.display = "none";
+
+        }
+
+        let signupMode = false;
+
+        /* OPEN LOGIN */
+
+        function openLogin() {
+
+            signupMode = false;
+
+            document.getElementById("loginPopup").style.display = "flex";
+
+            document.getElementById("authTitle").innerText = "TravelX Login";
+
+            document.getElementById("authMainBtn").innerText = "Login";
+
+            document.getElementById("authMainBtn").onclick = loginUser;
+
+            document.getElementById("switchBtn").innerText = "Create New Account";
+        }
+
+        /* CLOSE LOGIN */
+
+        function closeLogin() {
+
+            document.getElementById("loginPopup").style.display = "none";
+
+        }
+
+        /* SWITCH TO SIGNUP */
+
+        function switchToSignup() {
+
+            signupMode = !signupMode;
+
+            if (signupMode) {
+
+                document.getElementById("authTitle").innerText = "Create Account";
+
+                document.getElementById("authMainBtn").innerText = "Signup";
+
+                document.getElementById("authMainBtn").onclick = signupUser;
+
+                document.getElementById("switchBtn").innerText = "Already have account? Login";
+
+            } else {
+
+                document.getElementById("authTitle").innerText = "TravelX Login";
+
+                document.getElementById("authMainBtn").innerText = "Login";
+
+                document.getElementById("authMainBtn").onclick = loginUser;
+
+                document.getElementById("switchBtn").innerText = "Create New Account";
+            }
+
+        }
+
+        /* ===== SAVED DESTINATIONS ===== */
+
+        let savedDestinations = [];
+
+        /* SAVE DESTINATION */
+
+        function saveDestination(place) {
+
+            if (!savedDestinations.includes(place)) {
+
+                savedDestinations.push(place);
+
+                updateSavedUI();
+
+                alert(place + " added to favorites ❤️");
+
+            }
+
+            else {
+
+                alert("Already Saved");
+
+            }
+
+        }
+
+        /* UPDATE UI */
+
+        function updateSavedUI() {
+
+            document.getElementById("savedCount").innerText =
+                savedDestinations.length + " Saved Places";
+
+            const list = document.getElementById("savedList");
+
+            list.innerHTML = "";
+
+            savedDestinations.forEach(place => {
+
+                list.innerHTML += `
+        
+        <p style="
+        margin-top:10px;
+        background:#00897b;
+        color:white;
+        padding:10px;
+        border-radius:12px;
+        ">
+            ❤️ ${place}
+        </p>
+        
+        `;
+
+            });
+
+        }
+
+        /* ===== OFFER POPUP ===== */
+
+        setTimeout(() => {
+
+            document.getElementById("offerPopup").style.display = "flex";
+
+        }, 5000);
+
+        /* CLOSE OFFER */
+
+        function closeOffer() {
+
+            document.getElementById("offerPopup").style.display = "none";
+
+        }
+
+        /* ===== LOADER ===== */
+
+        window.addEventListener("load", () => {
+
+            setTimeout(() => {
+
+                document.getElementById("loader").style.display = "none";
+
+            }, 5000);
+
+        });
+
+        /* ===== SCROLL REVEAL ===== */
+
+        const reveals = document.querySelectorAll(".reveal");
+
+        window.addEventListener("scroll", () => {
+
+            reveals.forEach((el) => {
+
+                const windowHeight = window.innerHeight;
+
+                const revealTop = el.getBoundingClientRect().top;
+
+                if (revealTop < windowHeight - 100) {
+
+                    el.classList.add("active");
+
+                }
+
+            });
+
+        });
+
+        /* ===== DARK MODE ===== */
+
+        function toggleDarkMode() {
+
+            document.body.classList.toggle("dark-mode");
+
+        }
+
+        /* ===== COUNTDOWN ===== */
+
+        let time = 3600;
+
+        setInterval(() => {
+
+            let hours = Math.floor(time / 3600);
+
+            let minutes = Math.floor((time % 3600) / 60);
+
+            let seconds = time % 60;
+
+            document.getElementById("countdown").innerText =
+                `Offer Ends In ${hours}:${minutes}:${seconds}`;
+
+            if (time > 0) {
+                time--;
+            }
+
+        }, 1000);
+
+        async function getWeather() {
+
+            const city =
+                document.getElementById("weatherInput").value;
+
+            const apiKey = "6d73de6927df3ebea99389aa30561d94";
+
+            const url =
+                `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+            try {
+
+                const response = await fetch(url);
+
+                const data = await response.json();
+
+                document.getElementById("weatherResult").innerHTML = `
+
+        <h3>${data.name}</h3>
+
+        <p>🌡 Temperature:
+        ${data.main.temp}°C</p>
+
+        <p>☁ Weather:
+        ${data.weather[0].main}</p>
+
+        <p>💨 Wind:
+        ${data.wind.speed} km/h</p>
+
+        `;
+
+            }
+
+            catch (error) {
+
+                alert("City not found");
+
+            }
+
+        }
+
+    </script>
+
+    <div class="cursor-glow"></div>
+
+    <button id="topBtn">↑</button>
+
+    <div class="chatbot-btn" onclick="toggleChat()">
+        💬
+    </div>
+
+    <!-- ===== CHATBOT BUTTON ===== -->
+
+    <div class="chatbot-btn" onclick="toggleChat()">
+        💬
+    </div>
+
+    <!-- ===== CHATBOX ===== -->
+
+    <div class="chatbox" id="chatbox">
+
+        <div class="chat-header">
+            TravelX AI Assistant
+        </div>
+
+        <div class="chat-body" id="chatBody">
+
+            <p>👋 Hello Traveler!</p>
+            <p>Ask me about destinations ✈️</p>
+
+        </div>
+
+        <div class="chat-input-box">
+
+            <input type="text" id="chatInput" placeholder="Type message...">
+
+            <button onclick="sendMessage()">
+                Send
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- FIREBASE AUTH -->
+
+    <script type="module">
+
+        /* ===== FIREBASE IMPORT ===== */
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+        import {
+            getAuth,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            GoogleAuthProvider,
+            signInWithPopup,
+            sendPasswordResetEmail,
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+        /* ===== FIREBASE CONFIG ===== */
+
+        const firebaseConfig = {
+
+            apiKey: "AIzaSyDl_pdE6z1an0ZcGh9UDdWcKzs_8odNZ7E",
+            authDomain: "travelx-30c7e.firebaseapp.com",
+            projectId: "travelx-30c7e",
+            storageBucket: "travelx-30c7e.firebasestorage.app",
+            messagingSenderId: "356060748730",
+            appId: "1:356060748730:web:8a198fd3d1d8c946eddb83"
+
+        };
+
+        /* ===== INITIALIZE ===== */
+
+        const app = initializeApp(firebaseConfig);
+
+        const auth = getAuth(app);
+
+        const provider = new GoogleAuthProvider();
+
+        /* ===== SIGNUP ===== */
+
+        window.signupUser = function () {
+
+            const email = document.getElementById("authEmail").value;
+            const password = document.getElementById("authPassword").value;
+
+            createUserWithEmailAndPassword(auth, email, password)
+
+                .then(() => {
+
+                    alert("✅ Signup Successful");
+
+                    closeLogin();
+
+                })
+
+                .catch((error) => {
+
+                    alert(error.message);
+
+                });
+
+        }
+
+        /* ===== LOGIN ===== */
+
+        window.loginUser = function () {
+
+            const email = document.getElementById("authEmail").value;
+            const password = document.getElementById("authPassword").value;
+
+            signInWithEmailAndPassword(auth, email, password)
+
+                .then(() => {
+
+                    alert("✅ Login Successful");
+
+                    closeLogin();
+
+                })
+
+                .catch((error) => {
+
+                    alert(error.message);
+
+                });
+
+        }
+
+        /* ===== GOOGLE LOGIN ===== */
+
+        window.googleLogin = function () {
+
+            signInWithPopup(auth, provider)
+
+                .then(() => {
+
+                    alert("✅ Google Login Successful");
+
+                })
+
+                .catch((error) => {
+
+                    alert(error.message);
+
+                });
+
+        }
+
+        /* ===== FORGOT PASSWORD ===== */
+
+        window.forgotPassword = function () {
+
+            const email = prompt("Enter your email");
+
+            if (!email) return;
+
+            sendPasswordResetEmail(auth, email)
+
+                .then(() => {
+
+                    alert("📧 Password reset email sent");
+
+                })
+
+                .catch((error) => {
+
+                    alert(error.message);
+
+                });
+
+        }
+
+        /* ===== LOGOUT ===== */
+
+        window.logoutUser = function () {
+
+            signOut(auth)
+
+                .then(() => {
+
+                    alert("👋 Logged Out");
+
+                    location.reload();
+
+                });
+
+        }
+
+        /* ===== USER DETECT ===== */
+
+        onAuthStateChanged(auth, (user) => {
+
+            if (user) {
+
+                console.log("User Logged In:", user.email);
+
+                document.getElementById("userProfile").style.display = "flex";
+
+                document.getElementById("dashboard").style.display = "block";
+
+                document.querySelector(".login-btn").style.display = "none";
+
+                document.getElementById("userEmail").innerText = user.email;
+
+                document.getElementById("profileName").innerText =
+                    user.email.split("@")[0];
+
+                if (user.photoURL) {
+
+                    document.getElementById("profilePic").src = user.photoURL;
+
+                }
+
+            }
+
+            else {
+
+                console.log("No User");
+
+                document.getElementById("userProfile").style.display = "none";
+
+                document.getElementById("dashboard").style.display = "none";
+
+                document.querySelector(".login-btn").style.display = "block";
+
+            }
+
+        });
+
+    </script>
+
+    <a href="https://wa.me/919876543210" class="whatsapp-btn" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+</body>
+
+</html>
